@@ -86,7 +86,8 @@ stderr_logfile=/var/log/worker-laravel.log
   
 "worker-reverb.conf" = '''
 [program:worker-reverb]
-command=php /app/artisan reverb:start  --debug
+process_name=%(program_name)s_%(process_num)02d
+command=bash -c 'exec php /app/artisan reverb:start  --debug'
 autostart=true
 autorestart=true
 stdout_logfile=/var/log/worker-reverb.log
