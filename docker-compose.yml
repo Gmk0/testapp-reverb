@@ -1,0 +1,15 @@
+services:
+
+  reverb:
+    build:
+      context: .
+      dockerfile: php/Dockerfile
+    container_name: hotelgenie_prod_reverb
+    volumes:
+      - ./:/var/www/html
+    working_dir: /var/www/html
+    command: php artisan reverb:start
+    ports:
+      - "6003:6002"
+
+
