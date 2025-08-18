@@ -83,10 +83,10 @@ stopwaitsecs=3600
 stdout_logfile=/var/log/worker-laravel.log
 stderr_logfile=/var/log/worker-laravel.log
 '''
-
+  
 "worker-reverb.conf" = '''
 [program:worker-reverb]
-command=php /app/artisan reverb:start --port=6001
+command=php /app/artisan reverb:start --port=6003 --debug
 autostart=true
 autorestart=true
 stdout_logfile=/var/log/worker-reverb.log
